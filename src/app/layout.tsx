@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import siteData from "@/data/products.json";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kitchen.kinfinds.com"),
+  title: `${siteData.brandName} — Top Curated Picks`,
+  description: siteData.tagline,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${siteData.brandName} — ${siteData.niche}`,
+    description: siteData.tagline,
+    numberOfItems: siteData.products.length,
+    itemListElement: siteData.products.map((p, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: p.title,
+      url: `/products/${p.slug || p.asin}`,
+    })),
+  };
+
+  return (
+    <html lang="en">
+      <body className="bg-stone-50 text-stone-900 antialiased min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}
