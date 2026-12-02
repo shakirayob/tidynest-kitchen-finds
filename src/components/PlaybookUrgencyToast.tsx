@@ -48,7 +48,7 @@ export function PlaybookUrgencyToast({ ebook }: { ebook?: ToastEbookConfig | nul
       />
       <div className="flex-1 min-w-0">
         <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
-          ⚡ Launch Price · {ebook.priceLabel || "$4.99"}
+          📖 Free 5-Page Flipbook
         </p>
         <p className="text-xs font-extrabold text-white leading-snug mt-0.5 line-clamp-2">
           {ebook.title} (5-Ch. PDF + EPUB)
@@ -59,7 +59,7 @@ export function PlaybookUrgencyToast({ ebook }: { ebook?: ToastEbookConfig | nul
           rel="noopener noreferrer"
           className="inline-block text-[11px] font-bold text-amber-200 hover:text-amber-100 underline mt-1"
         >
-          Free 5-Page Flipbook / Get Playbook →
+          Read Free Preview Inside →
         </a>
       </div>
       <button
