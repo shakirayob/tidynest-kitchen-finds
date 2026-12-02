@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, ShieldCheck } from "lucide-react";
 import guidesData from "@/data/guides.json";
 import siteData from "@/data/products.json";
+import { EbookPromoCard } from "@/components/EbookPromoCard";
 
 export const metadata: Metadata = {
   title: `Kitchen Organization Guides & Tips — ${siteData.brandName}`,
@@ -100,14 +101,28 @@ export default function GuidesIndexPage() {
             </Link>
           ))}
         </div>
+
+        <div className="mt-10">
+          <EbookPromoCard ebook={siteData.ebook} />
+        </div>
       </main>
 
       <footer className="bg-stone-100 border-t border-stone-200 py-10 px-5 text-center text-xs text-stone-500 space-y-3">
-        <div className="flex items-center justify-center gap-5 font-semibold text-stone-700">
+        <div className="flex flex-wrap items-center justify-center gap-5 font-semibold text-stone-700">
           <Link href="/" className="hover:text-stone-900">Catalog</Link>
           <Link href="/guides" className="hover:text-stone-900">Guides</Link>
           <Link href="/about" className="hover:text-stone-900">About Us</Link>
           <Link href="/privacy" className="hover:text-stone-900">Privacy &amp; Disclosure</Link>
+          {siteData.pinterestUrl && (
+            <a
+              href={siteData.pinterestUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-rose-700 hover:text-rose-800 font-bold"
+            >
+              Pinterest ({siteData.pinterestHandle || "Follow"})
+            </a>
+          )}
         </div>
         <p className="inline-flex items-center justify-center gap-1.5 text-stone-600 font-medium">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />

@@ -4,6 +4,7 @@ import { Sparkles, ArrowRight, BookOpen, Clock, ShieldCheck, Star } from "lucide
 import siteData from "@/data/products.json";
 import guidesData from "@/data/guides.json";
 import ProductDirectoryGrid from "@/components/ProductDirectoryGrid";
+import { EbookPromoCard } from "@/components/EbookPromoCard";
 
 export const metadata: Metadata = {
   title: `${siteData.brandName} — Top ${siteData.niche} Reviews & Buying Guide`,
@@ -88,6 +89,16 @@ export default function HomePage() {
             <Link href="/about" className="hover:text-stone-900 transition hidden sm:inline">
               About
             </Link>
+            {siteData.pinterestUrl && (
+              <a
+                href={siteData.pinterestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/80 px-3 py-1.5 rounded-full transition"
+              >
+                Pinterest
+              </a>
+            )}
             <span className="text-xs font-medium text-stone-500 hidden md:inline-flex items-center gap-1.5 pl-2 border-l border-stone-200">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               Independent Reviews
@@ -238,6 +249,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <EbookPromoCard ebook={siteData.ebook} />
+
         {/* Editorial SEO Buying Guide */}
         <section className="bg-white border border-stone-200 rounded-3xl p-8 md:p-12 space-y-6">
           <h2 className="text-2xl md:text-3xl font-extrabold text-stone-900">
@@ -266,11 +279,21 @@ export default function HomePage() {
 
       <footer className="bg-stone-100 border-t border-stone-200 py-10 px-5 text-center text-xs text-stone-500 space-y-3">
         <p className="font-bold text-stone-800">{siteData.brandName}</p>
-        <div className="flex items-center justify-center gap-5 font-semibold text-stone-700">
+        <div className="flex flex-wrap items-center justify-center gap-5 font-semibold text-stone-700">
           <Link href="/" className="hover:text-stone-900">Catalog</Link>
           <Link href="/guides" className="hover:text-stone-900">Guides</Link>
           <Link href="/about" className="hover:text-stone-900">About Us</Link>
           <Link href="/privacy" className="hover:text-stone-900">Privacy &amp; Disclosure</Link>
+          {siteData.pinterestUrl && (
+            <a
+              href={siteData.pinterestUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-rose-700 hover:text-rose-800 font-bold"
+            >
+              Pinterest ({siteData.pinterestHandle || "Follow"})
+            </a>
+          )}
         </div>
         <p className="mt-1.5 max-w-xl mx-auto">
           Disclosure: As an Amazon Associate, we earn from qualifying purchases made through links on this site (#ad).
