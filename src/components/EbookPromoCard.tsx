@@ -49,7 +49,7 @@ export function EbookPromoCard({ ebook }: { ebook?: EbookConfig | null }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-700 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition shadow-sm"
           >
-            <span>Get Ebook on Gumroad{ebook.priceLabel ? ` (${ebook.priceLabel})` : ""}</span>
+            <span>Get Playbook on Gumroad{ebook.priceLabel ? ` (${ebook.priceLabel})` : ""}</span>
             <ExternalLink className="w-4 h-4" />
           </a>
           <span className="text-[11px] text-stone-500 font-medium">
