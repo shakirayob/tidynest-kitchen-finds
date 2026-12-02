@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import siteData from "@/data/products.json";
+import { PlaybookUrgencyToast } from "@/components/PlaybookUrgencyToast";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
         />
         {children}
+        <PlaybookUrgencyToast ebook={siteData.ebook} />
       </body>
     </html>
   );
