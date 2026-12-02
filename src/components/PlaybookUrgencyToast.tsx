@@ -48,7 +48,7 @@ export function PlaybookUrgencyToast({ ebook }: { ebook?: ToastEbookConfig | nul
       />
       <div className="flex-1 min-w-0">
         <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
-          📖 Free 5-Page Flipbook
+          📖 Free 10-Page Flipbook
         </p>
         <p className="text-xs font-extrabold text-white leading-snug mt-0.5 line-clamp-2">
           {ebook.title} (5-Ch. PDF + EPUB)
