@@ -32,19 +32,13 @@ const READERS = [
 ];
 
 const ACTIONS = [
-  { tag: "📖 Free 10-Page Flipbook", verb: "just opened the Free 10-Page Flipbook", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "is reading the 6×9 Free Preview", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "claimed the Free 10-Page Sample", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "started flipping the first 10 pages", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "just opened the Free 10-Page Flipbook", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "is reading the 6×9 Free Preview", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "claimed the Free 10-Page Sample", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "started flipping the first 10 pages", isPurchase: false },
-  { tag: "📖 Free 10-Page Flipbook", verb: "just opened the Free 10-Page Flipbook", isPurchase: false },
-  { tag: "✨ Playbook Unlocked", verb: "just unlocked the Full 5-Ch. Playbook", isPurchase: true },
+  { tag: "📖 Free Preview", verb: "opened the 10-page flipbook", isPurchase: false },
+  { tag: "📖 Free Preview", verb: "is reading the free sample", isPurchase: false },
+  { tag: "📖 Free Preview", verb: "claimed the 10-page preview", isPurchase: false },
+  { tag: "✨ Playbook Unlocked", verb: "unlocked the 5-ch. playbook", isPurchase: true },
 ];
 
-const TIMES = ["2 mins ago", "4 mins ago", "7 mins ago", "11 mins ago", "16 mins ago", "23 mins ago"];
+const TIMES = ["2m ago", "4m ago", "7m ago", "11m ago", "16m ago", "23m ago"];
 
 function buildEvent(seed: number, step: number) {
   const rIdx = (seed + step * 5) % READERS.length;
@@ -90,7 +84,7 @@ export function PlaybookUrgencyToast({ ebook }: { ebook?: ToastEbookConfig | nul
         if (step < 4) {
           cycleTimer = setTimeout(showOnce, 24000);
         }
-      }, 5500);
+      }, 6000);
     };
 
     const initialTimer = setTimeout(showOnce, 3500);
@@ -118,35 +112,39 @@ export function PlaybookUrgencyToast({ ebook }: { ebook?: ToastEbookConfig | nul
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 sm:bottom-5 left-4 right-4 sm:right-auto sm:max-w-[345px] z-40 bg-[#1c1917] text-[#faf8f5] border border-[#3f3a34] rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-300"
+      className="fixed bottom-20 sm:bottom-5 left-4 right-4 sm:right-auto sm:max-w-[330px] z-40 bg-[#1c1917] text-[#faf8f5] border border-[#3f3a34] hover:border-amber-500/70 rounded-2xl shadow-2xl transition animate-in fade-in slide-in-from-bottom-3 duration-300"
     >
-      <img
-        src={ebook.coverImage || "/images/playbook-cover.jpg"}
-        alt={ebook.title}
-        className="w-11 h-16 rounded-lg object-cover shrink-0 border border-stone-700"
-      />
-      <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
-          {event.action.tag} · {event.time}
-        </p>
-        <p className="text-xs font-bold text-white leading-snug mt-0.5 line-clamp-2">
-          <span className="font-extrabold">{event.reader.name}</span> from {event.reader.city}{" "}
-          {event.action.verb}
-        </p>
-        <a
-          href={ebook.gumroadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-[11px] font-bold text-amber-200 hover:text-amber-100 underline mt-1"
-        >
-          Read Free 10-Page Flipbook →
-        </a>
-      </div>
+      <a
+        href={ebook.gumroadUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-3 p-3 pr-9 cursor-pointer group"
+      >
+        <img
+          src={ebook.coverImage || "/images/playbook-cover.jpg"}
+          alt={ebook.title}
+          className="w-10 h-14 rounded-lg object-cover shrink-0 border border-stone-700"
+        />
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+            {event.action.tag} · {event.time}
+          </p>
+          <p className="text-xs font-bold text-white leading-snug mt-0.5 truncate">
+            {event.reader.name} ({event.reader.city})
+          </p>
+          <p className="text-[11px] text-stone-300 leading-tight truncate">
+            {event.action.verb}
+          </p>
+          <span className="inline-block text-[11px] font-bold text-amber-200 group-hover:text-amber-100 underline mt-1">
+            Tap for free preview →
+          </span>
+        </div>
+      </a>
       <button
         type="button"
         onClick={dismiss}
         aria-label="Dismiss notification"
-        className="text-stone-400 hover:text-white p-1 -mt-8 shrink-0"
+        className="absolute top-2 right-2 text-stone-400 hover:text-white p-1 rounded-lg hover:bg-stone-800/80 transition"
       >
         <X className="w-4 h-4" />
       </button>
