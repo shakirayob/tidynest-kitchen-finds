@@ -1,17 +1,37 @@
 import type { Metadata } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import siteData from "@/data/products.json";
+import network from "@/data/network.json";
 import { PlaybookUrgencyToast } from "@/components/PlaybookUrgencyToast";
 import "./globals.css";
 
+const serif = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kitchen.kinfinds.com"),
-  title: `${siteData.brandName} — Top Curated Picks`,
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || network.current.url),
+  title: `${siteData.brandName} — ${network.current.heroHeadline}`,
   description: siteData.tagline,
-  verification: {
-    other: {
-      "p:domain_verify": "2eace0b0f5b75a28368e7653805528f7",
-    },
-  },
+  ...(network.current.pinterestVerify
+    ? {
+        verification: {
+          other: {
+            "p:domain_verify": network.current.pinterestVerify,
+          },
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -30,8 +50,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en">
-      <body className="bg-stone-50 text-stone-900 antialiased min-h-screen">
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body
+        style={{ backgroundColor: network.current.theme.pageBg }}
+        className="text-stone-900 antialiased min-h-screen"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}

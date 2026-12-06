@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Tag, ArrowRight, Star, ArrowUp, X } from "lucide-react";
+import { Search, ArrowRight, ArrowUp, X, Sparkles } from "lucide-react";
+import network from "@/data/network.json";
 
 export interface DirectoryProduct {
   asin: string;
@@ -28,9 +29,16 @@ export default function ProductDirectoryGrid({
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [showTop, setShowTop] = useState(false);
+  const [roomAsins, setRoomAsins] = useState<Record<string, boolean>>({});
+
+  const { accent, softBg, softBorder, softText, pageBg } = network.current.theme;
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 360);
+    const onScroll = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 280;
+      setShowTop(window.scrollY > 480 && !nearBottom);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -57,17 +65,20 @@ export default function ProductDirectoryGrid({
   }, [products, activeCategory, query]);
 
   return (
-    <div className="space-y-6">
-      {/* Sticky Shopify-Style Filter & Search Bar */}
-      <div className="sticky top-16 z-20 -mx-5 px-5 py-3 bg-[#faf8f5]/95 backdrop-blur-md border-y border-stone-200/80 space-y-3">
-        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <div className="relative flex-1 sm:max-w-sm">
+    <div id="catalog" className="space-y-5 scroll-mt-20">
+      {/* Sticky Clean Filter & Search Bar */}
+      <div
+        style={{ backgroundColor: `${pageBg}F2`, borderColor: softBorder }}
+        className="sticky top-15 z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 backdrop-blur-md border-y space-y-2.5"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="relative flex-1 sm:max-w-md">
             <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search pantry bins, spice racks, organizers..."
-              className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-9 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-amber-500"
+              placeholder={`Search ${products.length} curated ${network.current.shortName.toLowerCase()} picks...`}
+              className="w-full bg-white border border-stone-200 rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-500 shadow-2xs"
             />
             {query && (
               <button
@@ -81,96 +92,118 @@ export default function ProductDirectoryGrid({
             )}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3">
-            <span className="text-xs font-semibold text-stone-500 whitespace-nowrap">
-              {filtered.length} {filtered.length === 1 ? "pick" : "picks"}
-            </span>
-          </div>
+          <span className="text-xs font-extrabold text-stone-500 whitespace-nowrap">
+            {filtered.length} {filtered.length === 1 ? "pick" : "picks"}
+          </span>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-stone-900 text-amber-300 shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-100"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                style={
+                  isActive
+                    ? { backgroundColor: accent, color: "#FFFFFF", borderColor: accent }
+                    : undefined
+                }
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                  isActive
+                    ? "shadow-2xs"
+                    : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Shopify-Level 2-Col Mobile / 3-Col Desktop Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+      {/* Crisp E-Commerce White-Background 2-Col Mobile / 3-Col Desktop Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
         {filtered.map((product) => {
           const href = `/products/${product.slug || product.asin}`;
-          const heroImg = product.aiImages?.[0] || product.image;
-          const isLifestyle = Boolean(product.aiImages?.[0]);
+          const hasRoomImg = Boolean(product.aiImages?.[0]);
+          const showRoom = Boolean(hasRoomImg && roomAsins[product.asin]);
+          const imgSrc = showRoom ? product.aiImages![0] : product.image;
           const altText =
-            isLifestyle && product.aiImageAlt
-              ? product.aiImageAlt
-              : product.title;
+            showRoom && product.aiImageAlt ? product.aiImageAlt : product.title;
           const shortTitle = product.title.split(/[|,(]/)[0].trim();
 
           return (
             <Link
               key={product.asin}
               href={href}
-              className="group bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition duration-200 flex flex-col"
+              className="group bg-white border border-stone-200/90 hover:border-stone-300 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition duration-200 flex flex-col"
             >
               <div
                 className={`relative aspect-square w-full bg-white flex items-center justify-center border-b border-stone-100 overflow-hidden ${
-                  isLifestyle ? "" : "p-4 sm:p-7"
+                  showRoom ? "" : "p-4 sm:p-7"
                 }`}
               >
                 {product.badge && (
-                  <span className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-10 bg-stone-900/90 backdrop-blur-sm text-amber-300 text-[10px] sm:text-[11px] font-bold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
+                  <span
+                    style={{ backgroundColor: softBg, color: softText, borderColor: softBorder }}
+                    className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 border text-[10px] sm:text-[11px] font-extrabold px-2 sm:px-2.5 py-0.5 rounded-full max-w-[70%] truncate"
+                  >
                     {product.badge}
                   </span>
                 )}
+
+                {hasRoomImg && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setRoomAsins((prev) => ({ ...prev, [product.asin]: !prev[product.asin] }));
+                    }}
+                    title={showRoom ? "Switch to clean product photo" : "Peek in real room"}
+                    className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 hover:bg-stone-900 hover:text-white border border-stone-200 text-[10px] font-bold text-stone-700 shadow-2xs transition cursor-pointer"
+                  >
+                    <Sparkles className="w-2.5 h-2.5" style={{ color: accent }} />
+                    <span>{showRoom ? "Product" : "Room"}</span>
+                  </button>
+                )}
+
                 <img
-                  src={heroImg}
+                  src={imgSrc}
                   alt={altText}
+                  loading="lazy"
                   className={
-                    isLifestyle
+                    showRoom
                       ? "w-full h-full object-cover group-hover:scale-105 transition duration-300"
                       : "max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
                   }
                 />
               </div>
-              <div className="p-3.5 sm:p-6 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
-                <div className="space-y-1.5 sm:space-y-2">
-                  <div className="flex items-center justify-between gap-1 text-[10px] sm:text-xs text-stone-500">
-                    <span className="font-bold uppercase tracking-wider text-stone-600 truncate">
-                      {product.brand || "Featured"}
-                    </span>
-                    {product.category && (
-                      <span className="hidden sm:inline-flex items-center gap-1 bg-stone-100 px-2.5 py-0.5 rounded-full shrink-0">
-                        <Tag className="w-3 h-3" />
-                        {product.category}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-bold text-stone-900 text-xs sm:text-base md:text-lg leading-snug line-clamp-2 group-hover:text-amber-700 transition">
+
+              <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-2.5">
+                <div className="space-y-1">
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-stone-400 truncate">
+                    {product.category || product.brand || "Curated Pick"}
+                  </p>
+                  <h3 className="font-bold text-stone-900 text-[13px] sm:text-base leading-snug line-clamp-2 group-hover:underline">
                     {shortTitle}
                   </h3>
-                  <p className="hidden sm:line-clamp-2 text-xs text-stone-500 leading-relaxed">
+                  <p className="hidden sm:line-clamp-2 text-xs text-stone-500 leading-relaxed pt-0.5">
                     {product.features[0]}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 sm:pt-3 border-t border-stone-100">
-                  <span className="text-[10px] sm:text-xs font-semibold text-stone-500">
-                    Full Review
+                <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+                  <span className="text-[10px] sm:text-xs font-semibold text-stone-400">
+                    Honest Review
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-amber-700">
-                    View <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <span
+                    style={{ color: accent }}
+                    className="inline-flex items-center gap-0.5 text-[11px] sm:text-xs font-extrabold"
+                  >
+                    Details <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>
               </div>
@@ -179,13 +212,14 @@ export default function ProductDirectoryGrid({
         })}
       </div>
 
-      {/* Floating Back-to-Top Button */}
+      {/* Footer-Safe Back-to-Top Pill */}
       {showTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-40 bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg border border-stone-700 inline-flex items-center gap-1.5 transition cursor-pointer"
+          style={{ backgroundColor: accent }}
+          className="fixed bottom-5 right-4 z-30 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-full shadow-lg inline-flex items-center gap-1 hover:opacity-90 transition cursor-pointer"
         >
           <ArrowUp className="w-3.5 h-3.5" />
           Top

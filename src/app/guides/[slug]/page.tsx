@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import guidesData from "@/data/guides.json";
 import siteData from "@/data/products.json";
+import network from "@/data/network.json";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 type ListiclePick = {
   asin: string;
@@ -32,6 +34,7 @@ type GuideRecord = Omit<(typeof guidesData.guides)[number], "sections"> & {
     heading: string;
     points: Array<{ title: string; body: string }>;
   };
+  faqs?: Array<{ q: string; a: string }>;
 };
 
 type PageProps = {
@@ -46,21 +49,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const guide = guidesData.guides.find((g) => g.slug === slug);
   if (!guide) return {};
+  const baseUrl = network.current.url;
   return {
     title: `${guide.title} — ${siteData.brandName}`,
     description: guide.excerpt,
     alternates: {
-      canonical: `https://kitchen.kinfinds.com/guides/${guide.slug}`,
+      canonical: `${baseUrl}/guides/${guide.slug}`,
     },
     openGraph: {
       type: "article",
       siteName: siteData.brandName,
-      url: `https://kitchen.kinfinds.com/guides/${guide.slug}`,
+      url: `${baseUrl}/guides/${guide.slug}`,
       title: guide.title,
       description: guide.excerpt,
       publishedTime: "2026-12-01T00:00:00Z",
       authors: [guide.author],
-      images: [`https://kitchen.kinfinds.com${guide.heroImage}`],
+      images: [`${baseUrl}${guide.heroImage}`],
     },
   };
 }
@@ -69,6 +73,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const guide = (guidesData.guides as GuideRecord[]).find((g) => g.slug === slug);
   if (!guide) notFound();
+
+  const current = network.current;
+  const { accent, softBg, softBorder, softText, pageBg } = current.theme;
 
   const productByAsin = new Map(siteData.products.map((p) => [p.asin, p]));
   const isListicle = Boolean(guide.listiclePicks && guide.listiclePicks.length > 0);
@@ -82,7 +89,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
     "@type": "Article",
     headline: guide.title,
     description: guide.excerpt,
-    image: `https://kitchen.kinfinds.com${guide.heroImage}`,
+    image: `${current.url}${guide.heroImage}`,
     author: {
       "@type": "Organization",
       name: guide.author,
@@ -94,59 +101,38 @@ export default async function GuideDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900">
+    <div style={{ backgroundColor: pageBg }} className="min-h-screen flex flex-col text-stone-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <nav className="bg-white/85 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
-        <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="font-extrabold text-base sm:text-lg tracking-tight text-stone-900 flex items-center gap-2.5 shrink-0"
-          >
-            <img
-              src="/images/brand-icon.png"
-              alt={`${siteData.brandName} logo`}
-              className="w-7 h-7 rounded-lg object-cover border border-stone-200"
-            />
-            {siteData.brandName}
+      <SiteHeader active="guides" />
+
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-9">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-stone-500">
+          <Link href="/" className="hover:text-stone-900">
+            Home
           </Link>
-          <div className="flex items-center gap-4 text-sm font-semibold text-stone-600">
-            <Link href="/" className="hover:text-stone-900 transition">
-              Catalog
-            </Link>
-            <Link href="/guides" className="text-amber-700 font-bold">
-              Guides
-            </Link>
-            <Link href="/about" className="hover:text-stone-900 transition hidden sm:inline">
-              About
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      <main className="flex-1 max-w-4xl w-full mx-auto px-5 py-8 md:py-12 space-y-10">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-stone-500">
-          <Link href="/" className="hover:text-stone-900">Home</Link>
           <span>/</span>
-          <Link href="/guides" className="hover:text-stone-900">Guides</Link>
+          <Link href="/guides" className="hover:text-stone-900">
+            Guides
+          </Link>
           <span>/</span>
-          <span className="text-amber-700">{guide.category}</span>
+          <span style={{ color: accent }}>{guide.category}</span>
         </div>
 
-        <header className="space-y-5">
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-stone-900">
+        <header className="space-y-4">
+          <h1 className="font-editorial font-bold text-3xl sm:text-4xl tracking-tight leading-[1.12] text-stone-900">
             {guide.title}
           </h1>
-          <p className="text-base md:text-lg text-stone-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
             {guide.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-500 border-y border-stone-200 py-3">
-            <span className="font-semibold text-stone-800">By {guide.author}</span>
-            <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-500 border-y border-stone-200 py-3">
+            <span className="font-bold text-stone-800">By {guide.author}</span>
+            <span style={{ color: accent }} className="inline-flex items-center gap-1 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               Reviewed by {guide.factCheckedBy}
             </span>
@@ -158,7 +144,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="rounded-3xl overflow-hidden border border-stone-200 bg-white max-w-xl mx-auto shadow-sm">
+        <div className="rounded-3xl overflow-hidden border border-stone-200 bg-white max-w-xl mx-auto shadow-2xs">
           <img
             src={guide.heroImage}
             alt={guide.heroAlt}
@@ -167,21 +153,27 @@ export default async function GuideDetailPage({ params }: PageProps) {
         </div>
 
         {/* TL;DR Box */}
-        <section className="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 md:p-6 space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-800">
+        <section
+          style={{ backgroundColor: softBg, borderColor: softBorder }}
+          className="border rounded-2xl p-5 sm:p-6 space-y-2"
+        >
+          <div
+            style={{ color: softText }}
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider"
+          >
             <Sparkles className="w-3.5 h-3.5" />
             Quick Takeaway (TL;DR)
           </div>
-          <p className="text-sm md:text-base text-stone-800 leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-800 leading-relaxed">
             {guide.tldr}
           </p>
         </section>
 
         {/* At a Glance Box (for Listicles) */}
         {isListicle && guide.listiclePicks && (
-          <section className="bg-white border border-stone-200 rounded-3xl p-5 md:p-6 shadow-xs space-y-4">
+          <section className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base md:text-lg font-extrabold text-stone-900">
+              <h2 className="font-editorial font-bold text-lg text-stone-900">
                 Top Picks at a Glance
               </h2>
               <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
@@ -199,13 +191,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
                     className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div className="flex items-start sm:items-center gap-3 min-w-0">
-                      <span className="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                      <span
+                        style={{ backgroundColor: accent }}
+                        className="w-6 h-6 rounded-full text-white text-xs font-extrabold flex items-center justify-center shrink-0"
+                      >
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
                         <a
                           href={`#pick-${idx + 1}`}
-                          className="font-bold text-sm text-stone-900 hover:text-amber-700 hover:underline line-clamp-1"
+                          className="font-bold text-sm text-stone-900 hover:underline line-clamp-1"
                         >
                           {shortTitle}
                         </a>
@@ -218,7 +213,8 @@ export default async function GuideDetailPage({ params }: PageProps) {
                       href={product.affiliateUrl}
                       target="_blank"
                       rel="nofollow sponsored noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg shrink-0 self-start sm:self-center transition"
+                      style={{ backgroundColor: softBg, color: softText }}
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-lg shrink-0 self-start sm:self-center hover:opacity-85 transition"
                     >
                       Check Amazon <ExternalLink className="w-3 h-3" />
                     </a>
@@ -235,7 +231,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
           className="bg-white border border-stone-200 rounded-2xl p-5 space-y-3"
         >
           <div className="flex items-center gap-2 text-sm font-extrabold text-stone-900">
-            <ListChecks className="w-4 h-4 text-amber-600" />
+            <ListChecks className="w-4 h-4" style={{ color: accent }} />
             In This Guide
           </div>
           {isListicle && guide.listiclePicks ? (
@@ -247,10 +243,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   : pick.asin;
                 return (
                   <li key={pick.asin}>
-                    <a
-                      href={`#pick-${idx + 1}`}
-                      className="hover:text-amber-700 hover:underline transition"
-                    >
+                    <a href={`#pick-${idx + 1}`} className="hover:underline">
                       #{idx + 1}. {shortTitle} — {pick.pickBadge}
                     </a>
                   </li>
@@ -258,7 +251,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
               })}
               {guide.buyingGuide && (
                 <li>
-                  <a href="#buying-guide" className="font-semibold text-amber-700 hover:underline">
+                  <a href="#buying-guide" style={{ color: accent }} className="font-bold hover:underline">
                     {guide.buyingGuide.heading}
                   </a>
                 </li>
@@ -275,19 +268,13 @@ export default async function GuideDetailPage({ params }: PageProps) {
             <ul className="space-y-1.5 text-sm text-stone-600">
               {guide.sections.map((sec, idx) => (
                 <li key={idx}>
-                  <a
-                    href={`#section-${idx + 1}`}
-                    className="hover:text-amber-700 hover:underline transition"
-                  >
+                  <a href={`#section-${idx + 1}`} className="hover:underline">
                     {sec.heading}
                   </a>
                 </li>
               ))}
               <li>
-                <a
-                  href="#recommended-picks"
-                  className="font-semibold text-amber-700 hover:underline"
-                >
+                <a href="#recommended-picks" style={{ color: accent }} className="font-bold hover:underline">
                   Editor&apos;s Recommended Picks for This Routine
                 </a>
               </li>
@@ -295,9 +282,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
           )}
         </nav>
 
-        {/* LISTICLE BODY: Full Numbered Editorial Reviews #1..#N */}
+        {/* LISTICLE BODY */}
         {isListicle && guide.listiclePicks ? (
-          <div className="space-y-10">
+          <div className="space-y-8">
             {guide.listiclePicks.map((pick, idx) => {
               const product = productByAsin.get(pick.asin);
               if (!product) return null;
@@ -307,21 +294,27 @@ export default async function GuideDetailPage({ params }: PageProps) {
                 <article
                   key={pick.asin}
                   id={`pick-${idx + 1}`}
-                  className="bg-white border border-stone-200/90 rounded-3xl p-6 md:p-8 shadow-sm space-y-5 scroll-mt-24"
+                  className="bg-white border border-stone-200/90 rounded-3xl p-5 sm:p-8 shadow-2xs space-y-5 scroll-mt-24"
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-stone-900 text-white text-xs font-extrabold">
+                      <span
+                        style={{ backgroundColor: accent }}
+                        className="px-2.5 py-0.5 rounded-full text-white text-xs font-extrabold"
+                      >
                         #{idx + 1}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+                      <span
+                        style={{ backgroundColor: softBg, color: softText }}
+                        className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider"
+                      >
                         {pick.pickBadge}
                       </span>
                       <span className="text-xs text-stone-500 font-medium">
                         {product.brand}
                       </span>
                     </div>
-                    <h2 className="text-xl md:text-2xl font-extrabold text-stone-900 leading-snug">
+                    <h2 className="font-editorial font-bold text-xl sm:text-2xl text-stone-900 leading-snug">
                       {idx + 1}. {shortTitle} — {pick.subtitle}
                     </h2>
                   </div>
@@ -329,17 +322,18 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   <div className="flex flex-col sm:flex-row gap-5 items-start">
                     <Link
                       href={`/products/${product.slug || product.asin}`}
-                      className="w-full sm:w-44 aspect-square rounded-2xl overflow-hidden bg-stone-100 shrink-0 block border border-stone-200/70"
+                      className="w-full sm:w-44 aspect-square rounded-2xl overflow-hidden bg-white p-4 shrink-0 flex items-center justify-center border border-stone-200"
                     >
                       <img
-                        src={product.aiImages?.[0] || product.image}
-                        alt={product.aiImageAlt || product.title}
-                        className="w-full h-full object-cover"
+                        src={product.image}
+                        alt={product.title}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain"
                       />
                     </Link>
 
                     <div className="flex-1 space-y-4 min-w-0">
-                      <p className="text-stone-700 text-sm md:text-base leading-relaxed">
+                      <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
                         {pick.reviewBody}
                       </p>
 
@@ -361,7 +355,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
                         <div className="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 space-y-1.5">
                           <p className="text-xs font-extrabold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
-                            <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                            <AlertCircle className="w-3.5 h-3.5" style={{ color: accent }} />
                             Good to Know
                           </p>
                           <ul className="space-y-1">
@@ -379,14 +373,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
                           href={product.affiliateUrl}
                           target="_blank"
                           rel="nofollow sponsored noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+                          style={{ backgroundColor: accent }}
+                          className="inline-flex items-center gap-2 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:opacity-90 transition"
                         >
                           Check Today&apos;s Price on Amazon
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                         <Link
                           href={`/products/${product.slug || product.asin}`}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stone-700 hover:text-amber-700 px-3 py-2"
+                          style={{ color: accent }}
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold hover:underline px-2 py-2"
                         >
                           Read Full Review <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
@@ -403,15 +399,15 @@ export default async function GuideDetailPage({ params }: PageProps) {
             {guide.buyingGuide && (
               <section
                 id="buying-guide"
-                className="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 space-y-5 scroll-mt-24"
+                className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-5 scroll-mt-24"
               >
-                <h2 className="text-xl md:text-2xl font-extrabold text-stone-900">
+                <h2 className="font-editorial font-bold text-xl sm:text-2xl text-stone-900">
                   {guide.buyingGuide.heading}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                   {guide.buyingGuide.points.map((pt, idx) => (
                     <div key={idx} className="space-y-1.5 bg-stone-50 rounded-2xl p-4 border border-stone-200/70">
-                      <h3 className="font-bold text-stone-900 text-sm md:text-base">
+                      <h3 className="font-bold text-stone-900 text-sm sm:text-base">
                         {pt.title}
                       </h3>
                       <p className="text-sm text-stone-600 leading-relaxed">
@@ -425,7 +421,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </div>
         ) : (
           <>
-            {/* HOW-TO GUIDE BODY */}
             <article className="space-y-8">
               {guide.sections.map((sec, idx) => (
                 <section
@@ -433,15 +428,18 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   id={`section-${idx + 1}`}
                   className="space-y-3 scroll-mt-24"
                 >
-                  <h2 className="text-xl md:text-2xl font-extrabold text-stone-900">
+                  <h2 className="font-editorial font-bold text-xl sm:text-2xl text-stone-900">
                     {sec.heading}
                   </h2>
                   <p className="text-stone-700 text-base leading-relaxed">
                     {sec.body}
                   </p>
                   {sec.tip && (
-                    <div className="bg-stone-100 border-l-4 border-amber-500 rounded-r-xl px-4 py-3 text-sm text-stone-700">
-                      <span className="font-bold text-stone-900">Pro Tip: </span>
+                    <div
+                      style={{ backgroundColor: softBg, borderLeftColor: accent }}
+                      className="border-l-4 rounded-r-xl px-4 py-3 text-sm text-stone-800"
+                    >
+                      <span className="font-extrabold">Pro Tip: </span>
                       {sec.tip}
                     </div>
                   )}
@@ -452,7 +450,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
             {recommendedProducts.length > 0 && (
               <section id="recommended-picks" className="space-y-5 pt-4 border-t border-stone-200 scroll-mt-24">
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-extrabold text-stone-900">
+                  <h2 className="font-editorial font-bold text-2xl text-stone-900">
                     Editor&apos;s Recommended Essentials
                   </h2>
                   <p className="text-sm text-stone-600">
@@ -460,7 +458,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="space-y-5">
+                <div className="space-y-4">
                   {recommendedProducts.map((product, idx) => {
                     const highlights =
                       product.problemVsSolution?.whyThisWorks?.slice(0, 3) ??
@@ -468,31 +466,38 @@ export default async function GuideDetailPage({ params }: PageProps) {
                     return (
                       <div
                         key={product.asin}
-                        className="bg-white border border-stone-200 rounded-3xl p-5 md:p-6 shadow-sm flex flex-col sm:flex-row gap-5 items-start"
+                        className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row gap-5 items-start"
                       >
                         <Link
                           href={`/products/${product.slug || product.asin}`}
-                          className="w-full sm:w-36 aspect-square rounded-2xl overflow-hidden bg-stone-100 shrink-0 block"
+                          className="w-full sm:w-36 aspect-square rounded-2xl overflow-hidden bg-white p-3.5 border border-stone-200 shrink-0 flex items-center justify-center"
                         >
                           <img
-                            src={product.aiImages?.[0] || product.image}
-                            alt={product.aiImageAlt || product.title}
-                            className="w-full h-full object-cover"
+                            src={product.image}
+                            alt={product.title}
+                            loading="lazy"
+                            className="max-h-full max-w-full object-contain"
                           />
                         </Link>
                         <div className="flex-1 space-y-3 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-extrabold text-white bg-stone-900 px-2 py-0.5 rounded-full">
+                            <span
+                              style={{ backgroundColor: accent }}
+                              className="text-[11px] font-extrabold text-white px-2 py-0.5 rounded-full"
+                            >
                               #{idx + 1}
                             </span>
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                            <span
+                              style={{ backgroundColor: softBg, color: softText }}
+                              className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                            >
                               {product.badge || "Verified Favorite"}
                             </span>
                             <span className="text-xs text-stone-500 font-medium">
                               {product.brand}
                             </span>
                           </div>
-                          <h3 className="text-lg font-extrabold text-stone-900 leading-snug">
+                          <h3 className="font-editorial font-bold text-lg text-stone-900 leading-snug">
                             {product.title.split(/[|,(]/)[0].trim()}
                           </h3>
                           <p className="text-sm text-stone-600">
@@ -501,7 +506,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
                           <ul className="space-y-1.5">
                             {highlights.map((h, i) => (
                               <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: accent }} />
                                 <span>{h}</span>
                               </li>
                             ))}
@@ -511,14 +516,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
                               href={product.affiliateUrl}
                               target="_blank"
                               rel="nofollow sponsored noopener noreferrer"
-                              className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+                              style={{ backgroundColor: accent }}
+                              className="inline-flex items-center gap-2 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:opacity-90 transition"
                             >
                               Check Today&apos;s Price on Amazon
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                             <Link
                               href={`/products/${product.slug || product.asin}`}
-                              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stone-700 hover:text-amber-700 px-3 py-2"
+                              style={{ color: accent }}
+                              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold hover:underline px-2 py-2"
                             >
                               Read Full Review <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
@@ -538,14 +545,14 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
         {/* FAQs */}
         {guide.faqs && guide.faqs.length > 0 && (
-          <section id="faqs" className="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 space-y-5 scroll-mt-24">
-            <h2 className="text-xl font-extrabold text-stone-900">
+          <section id="faqs" className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-5 scroll-mt-24">
+            <h2 className="font-editorial font-bold text-xl sm:text-2xl text-stone-900">
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
               {guide.faqs.map((faq, i) => (
                 <div key={i} className="space-y-1.5 border-b border-stone-100 last:border-0 pb-4 last:pb-0">
-                  <h3 className="font-bold text-stone-900 text-sm md:text-base">
+                  <h3 className="font-bold text-stone-900 text-sm sm:text-base">
                     {faq.q}
                   </h3>
                   <p className="text-sm text-stone-600 leading-relaxed">
@@ -560,25 +567,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
         <div className="pt-2">
           <Link
             href="/guides"
-            className="inline-flex items-center gap-2 text-sm font-bold text-stone-600 hover:text-stone-900"
+            style={{ color: accent }}
+            className="inline-flex items-center gap-2 text-sm font-extrabold hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to All Kitchen Organization Guides
+            Back to All {siteData.niche} Guides
           </Link>
         </div>
       </main>
 
-      <footer className="bg-stone-100 border-t border-stone-200 py-10 px-5 text-center text-xs text-stone-500 space-y-3">
-        <div className="flex items-center justify-center gap-5 font-semibold text-stone-700">
-          <Link href="/" className="hover:text-stone-900">Catalog</Link>
-          <Link href="/guides" className="hover:text-stone-900">Guides</Link>
-          <Link href="/about" className="hover:text-stone-900">About Us</Link>
-          <Link href="/privacy" className="hover:text-stone-900">Privacy &amp; Disclosure</Link>
-        </div>
-        <p className="max-w-xl mx-auto">
-          Disclosure: As an Amazon Associate, {siteData.brandName} earns from qualifying purchases made through links on this site (#ad).
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

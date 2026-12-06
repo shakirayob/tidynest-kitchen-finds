@@ -1,0 +1,180 @@
+{
+  "hubName": "KinFinds",
+  "hubUrl": "https://kinfinds.com",
+  "shopName": "KinFinds Press",
+  "shopUrl": "https://shop.kinfinds.com",
+  "current": {
+    "slug": "kitchen-organization",
+    "shortName": "Kitchen",
+    "emoji": "🌿",
+    "brandName": "TidyNest Kitchen Finds",
+    "category": "Kitchen & Pantry Organization",
+    "url": "https://kitchen.kinfinds.com",
+    "pinterestHandle": "@tidynestkitchenfinds",
+    "pinterestUrl": "https://www.pinterest.com/tidynestkitchenfinds/",
+    "pinterestVerify": "2eace0b0f5b75a28368e7653805528f7",
+    "productCount": 56,
+    "guideCount": 6,
+    "problemQuestion": "Crowded pantry or under-sink chaos?",
+    "audiencePlural": "Home Cooks",
+    "heroHeadline": "Clear counters & first-glance pantries made for real cooking.",
+    "guidesSubtitle": "Space-saving kitchen and pantry guides—airtight dry-goods systems, L-shaped under-sink pull-outs, spice turntables, and bamboo drawer zones.",
+    "buyingGuidePoints": [
+      {
+        "title": "1. Reclaim Vertical Cabinet & Under-Sink Space",
+        "body": "Deep cabinets and plumbing pipes waste half your storage height. L-shaped sliding under-sink caddies, stackable clear bins, and smooth 360° turntables bring back-row bottles right to your fingertips."
+      },
+      {
+        "title": "2. Seal Staples Tight & Keep Prep Counters Open",
+        "body": "Airtight silicone-gasket Tritan and borosilicate glass containers lock out pantry humidity, while expandable bamboo drawer dividers and over-sink roll-up racks keep prep surfaces clutter-free."
+      }
+    ],
+    "aboutParagraph": "TidyNest Kitchen Finds is an independent kitchen and pantry organization resource built for busy home cooks and compact apartments. We tackle everyday storage bottlenecks—crowded prep counters, deep pantry shelves, and cluttered drawers.",
+    "materialsNote": "BPA-free crystal-clear Tritan, borosilicate glass, rust-resistant coated steel, and natural Moso bamboo",
+    "disclaimerNote": "Our guides are for general informational purposes only. Always measure your interior cabinet width, shelf height, and under-sink pipe clearance before ordering organizers.",
+    "theme": {
+      "accent": "#2F6B4F",
+      "accentHover": "#24543D",
+      "softBg": "#ECF6F0",
+      "softBorder": "#C5E2D1",
+      "softText": "#1E4A35",
+      "pageBg": "#F7FAF7"
+    },
+    "ebook": {
+      "title": "The Calm Kitchen",
+      "priceLabel": "$4.99",
+      "gumroadUrl": "https://shop.kinfinds.com/l/the-calm-kitchen"
+    }
+  },
+  "niches": [
+    {
+      "slug": "pet-cat-care",
+      "shortName": "Cats",
+      "emoji": "🐾",
+      "brandName": "PurrFect Home Finds",
+      "category": "Cat Care & Pet Essentials",
+      "url": "https://cats.kinfinds.com",
+      "pinterestHandle": "@purrfecthomefinds",
+      "pinterestUrl": "https://www.pinterest.com/purrfecthomefinds/",
+      "pinterestVerify": "01a4f27386572b258f3b65b0efa1b229",
+      "productCount": 53,
+      "guideCount": 12,
+      "problemQuestion": "Litter odor or messy cat corner?",
+      "audiencePlural": "Cat Parents",
+      "heroHeadline": "A fresher home & happier indoor cat—without the guesswork.",
+      "guidesSubtitle": "Practical indoor cat care guides—stainless steel litter setups, quiet hydration fountains, odor control, and stress-free grooming habits.",
+      "buyingGuidePoints": [
+        {
+          "title": "1. Ditch Porous Plastic for Easy-Clean Stainless Steel",
+          "body": "Plastic litter pans trap scratches and ammonia smells within months. Non-porous stainless steel litter boxes paired with low-dust clumping litter wipe clean in seconds and cut lingering room odors."
+        },
+        {
+          "title": "2. Encourage Daily Hydration & Stress-Free Grooming",
+          "body": "Indoor cats naturally ignore stagnant water bowls. Whisper-quiet stainless steel fountains boost daily water intake, while gentle brushes and moisture-rich treats keep coats and teeth healthy."
+        }
+      ],
+      "aboutParagraph": "PurrFect Home Finds is an independent indoor cat care resource built for apartment and multi-cat households. We focus on solving daily cat-parent headaches—lingering litter box smells, scattered tracking, low water intake, and shedding.",
+      "materialsNote": "food-grade 304 stainless steel, BPA-free fountains, low-dust litter, and cat-safe grooming tools",
+      "disclaimerNote": "Our guides are for general informational purposes only and are not a substitute for professional veterinary advice. Always consult a licensed veterinarian for your pet's health or dietary needs.",
+      "theme": {
+        "accent": "#C84B31",
+        "accentHover": "#A83B24",
+        "softBg": "#FFF1EC",
+        "softBorder": "#F5D0C5",
+        "softText": "#8F2D19",
+        "pageBg": "#FCF8F5"
+      },
+      "ebook": {
+        "title": "A Happier Cat, a Fresher Home",
+        "priceLabel": "$4.99",
+        "gumroadUrl": "https://shop.kinfinds.com/l/a-happier-cat-a-fresher-home"
+      }
+    },
+    {
+      "slug": "kitchen-organization",
+      "shortName": "Kitchen",
+      "emoji": "🌿",
+      "brandName": "TidyNest Kitchen Finds",
+      "category": "Kitchen & Pantry Organization",
+      "url": "https://kitchen.kinfinds.com",
+      "pinterestHandle": "@tidynestkitchenfinds",
+      "pinterestUrl": "https://www.pinterest.com/tidynestkitchenfinds/",
+      "pinterestVerify": "2eace0b0f5b75a28368e7653805528f7",
+      "productCount": 56,
+      "guideCount": 6,
+      "problemQuestion": "Crowded pantry or under-sink chaos?",
+      "audiencePlural": "Home Cooks",
+      "heroHeadline": "Clear counters & first-glance pantries made for real cooking.",
+      "guidesSubtitle": "Space-saving kitchen and pantry guides—airtight dry-goods systems, L-shaped under-sink pull-outs, spice turntables, and bamboo drawer zones.",
+      "buyingGuidePoints": [
+        {
+          "title": "1. Reclaim Vertical Cabinet & Under-Sink Space",
+          "body": "Deep cabinets and plumbing pipes waste half your storage height. L-shaped sliding under-sink caddies, stackable clear bins, and smooth 360° turntables bring back-row bottles right to your fingertips."
+        },
+        {
+          "title": "2. Seal Staples Tight & Keep Prep Counters Open",
+          "body": "Airtight silicone-gasket Tritan and borosilicate glass containers lock out pantry humidity, while expandable bamboo drawer dividers and over-sink roll-up racks keep prep surfaces clutter-free."
+        }
+      ],
+      "aboutParagraph": "TidyNest Kitchen Finds is an independent kitchen and pantry organization resource built for busy home cooks and compact apartments. We tackle everyday storage bottlenecks—crowded prep counters, deep pantry shelves, and cluttered drawers.",
+      "materialsNote": "BPA-free crystal-clear Tritan, borosilicate glass, rust-resistant coated steel, and natural Moso bamboo",
+      "disclaimerNote": "Our guides are for general informational purposes only. Always measure your interior cabinet width, shelf height, and under-sink pipe clearance before ordering organizers.",
+      "theme": {
+        "accent": "#2F6B4F",
+        "accentHover": "#24543D",
+        "softBg": "#ECF6F0",
+        "softBorder": "#C5E2D1",
+        "softText": "#1E4A35",
+        "pageBg": "#F7FAF7"
+      },
+      "ebook": {
+        "title": "The Calm Kitchen",
+        "priceLabel": "$4.99",
+        "gumroadUrl": "https://shop.kinfinds.com/l/the-calm-kitchen"
+      }
+    },
+    {
+      "slug": "desk-organization",
+      "shortName": "Desk",
+      "emoji": "✨",
+      "brandName": "CalmDesk Studio Finds",
+      "category": "Home Office & Desk Organization",
+      "url": "https://desk.kinfinds.com",
+      "pinterestHandle": "@calmdeskfinds",
+      "pinterestUrl": "https://www.pinterest.com/calmdeskfinds/",
+      "pinterestVerify": "727ca21e8b89fd9aa66e2e09ceb562a0",
+      "productCount": 54,
+      "guideCount": 9,
+      "problemQuestion": "Tangled cables or cramped desk?",
+      "audiencePlural": "Remote Workers & Creators",
+      "heroHeadline": "Clear the cable chaos & build a calmer desk in 15 minutes.",
+      "guidesSubtitle": "Clutter-busting workspace guides—eye-level monitor risers, no-drill under-desk cable trays, clamp-on drawers, felt desk mats, and vertical laptop stands.",
+      "buyingGuidePoints": [
+        {
+          "title": "1. Lift Screens to Eye Level & Reclaim Desk Depth",
+          "body": "Hunching over a low laptop or bulky monitor base strains your neck and eats up prime tabletop space. A solid wood or steel monitor riser lifts screens to ergonomic height while creating instant parking underneath for keyboards and notebooks."
+        },
+        {
+          "title": "2. Route Power Strips Off the Floor—Zero Drilling Required",
+          "body": "Dangling cords ruin focus and collect dust. Heavy-duty C-clamp under-desk cable trays hold bulky surge protectors and power bricks cleanly out of sight without putting a single screw into standing or rental desks."
+        }
+      ],
+      "aboutParagraph": "CalmDesk Studio Finds is an independent workspace and home office curation resource built for remote workers, creators, and students. We solve everyday desk frustrations—tangled charging cords, neck strain, cramped tabletops, and missing drawer space.",
+      "materialsNote": "anodized aircraft aluminum, powder-coated steel C-clamps, natural walnut/bamboo, and thick wool felt",
+      "disclaimerNote": "Our guides are for general informational purposes only. Always measure your desktop lip thickness, monitor weight, and under-desk frame clearance before ordering clamp-on organizers.",
+      "theme": {
+        "accent": "#1F5E6B",
+        "accentHover": "#174852",
+        "softBg": "#EBF4F6",
+        "softBorder": "#C3DCE2",
+        "softText": "#15424C",
+        "pageBg": "#F6F9FA"
+      },
+      "ebook": {
+        "title": "The 15-Minute CalmDesk Reset",
+        "priceLabel": "$4.99",
+        "gumroadUrl": "https://shop.kinfinds.com/l/the-15-minute-calmdesk-reset"
+      }
+    }
+  ]
+}
