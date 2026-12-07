@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import siteData from "@/data/products.json";
+import archivedProducts from "@/data/archived-products.json";
 import network from "@/data/network.json";
 import {
   FaqAccordion,
@@ -47,9 +48,14 @@ type ProductRecord = (typeof siteData.products)[number] & {
   faqs?: Array<{ q: string; a: string }>;
 };
 
+const allProducts: ProductRecord[] = [
+  ...(siteData.products as ProductRecord[]),
+  ...(archivedProducts as ProductRecord[]),
+];
+
 function findProduct(slugOrAsin: string): ProductRecord | undefined {
   const key = slugOrAsin.toLowerCase();
-  return (siteData.products as ProductRecord[]).find(
+  return allProducts.find(
     (p) =>
       (p.slug && p.slug.toLowerCase() === key) ||
       p.asin.toLowerCase() === key
@@ -57,7 +63,7 @@ function findProduct(slugOrAsin: string): ProductRecord | undefined {
 }
 
 export function generateStaticParams() {
-  return siteData.products.map((p) => ({ asin: p.slug || p.asin }));
+  return allProducts.map((p) => ({ asin: p.slug || p.asin }));
 }
 
 export async function generateMetadata({
